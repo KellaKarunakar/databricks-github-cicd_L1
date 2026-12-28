@@ -1,0 +1,22 @@
+
+resources:
+  jobs:
+    all_notebooks_workflow:
+      name: all-notebooks-workflow
+
+      tasks:
+        - task_key: sample_task
+          notebook_task:
+            notebook_path: ../Sample_Notebook.ipynb
+
+        - task_key: prime_task
+          depends_on:
+            - task_key: sample_task
+          notebook_task:
+            notebook_path: ../Prime_Number_Notebook.ipynb
+
+        - task_key: even_task
+          depends_on:
+            - task_key: prime_task
+          notebook_task:
+            notebook_path: ../Even_Number_Notebook.ipynb
