@@ -1,3 +1,4 @@
+
 name: Databricks CI/CD
 
 on:
@@ -14,12 +15,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Checkout GitHub repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Install Databricks CLI
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@main
 
+      # Step 3: Validate Databricks Bundle
       - name: Validate Databricks Bundle
         run: databricks bundle validate -t dev
         env:
@@ -28,7 +32,8 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
-      - name: Deploy Job to Databricks
+      # Step 4: Deploy all Databricks Jobs
+      - name: Deploy Jobs to Databricks
         run: databricks bundle deploy -t dev
         env:
           DATABRICKS_AUTH_TYPE: oauth-m2m
@@ -36,8 +41,27 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
-      - name: Run Databricks Job
+      # Step 5: Execute Sample Notebook Job
+      - name: Run Sample Notebook Job
         run: databricks bundle run sample_notebook_job -t dev
+        env:
+          DATABRICKS_AUTH_TYPE: oauth-m2m
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+
+      # Step 6: Execute Prime Number Job
+      - name: Run Prime Number Job
+        run: databricks bundle run prime_number_job -t dev
+        env:
+          DATABRICKS_AUTH_TYPE: oauth-m2m
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+
+      # Step 7: Execute Even Number Job
+      - name: Run Even Number Job
+        run: databricks bundle run even_number_job -t dev
         env:
           DATABRICKS_AUTH_TYPE: oauth-m2m
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
