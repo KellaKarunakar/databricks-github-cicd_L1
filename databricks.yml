@@ -1,0 +1,10 @@
+bundle:
+  name: databricks-github-cicd_L1
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
