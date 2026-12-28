@@ -1,0 +1,9 @@
+resources:
+  jobs:
+    sample_notebook_job:
+      name: sample-notebook-job
+
+      tasks:
+        - task_key: run_sample_notebook
+          notebook_task:
+            notebook_path: ../Sample_Notebook.ipynb
