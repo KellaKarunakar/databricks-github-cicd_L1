@@ -32,8 +32,8 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
-      # Step 4: Deploy all Databricks Jobs
-      - name: Deploy Jobs to Databricks
+      # Step 4: Deploy all Databricks Jobs and Workflows
+      - name: Deploy Databricks Bundle
         run: databricks bundle deploy -t dev
         env:
           DATABRICKS_AUTH_TYPE: oauth-m2m
@@ -41,7 +41,7 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
-      # Step 5: Execute Sample Notebook Job
+      # Step 5: Run Sample Notebook Job
       - name: Run Sample Notebook Job
         run: databricks bundle run sample_notebook_job -t dev
         env:
@@ -50,7 +50,7 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
-      # Step 6: Execute Prime Number Job
+      # Step 6: Run Prime Number Job
       - name: Run Prime Number Job
         run: databricks bundle run prime_number_job -t dev
         env:
@@ -59,9 +59,18 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
-      # Step 7: Execute Even Number Job
+      # Step 7: Run Even Number Job
       - name: Run Even Number Job
         run: databricks bundle run even_number_job -t dev
+        env:
+          DATABRICKS_AUTH_TYPE: oauth-m2m
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+
+      # Step 8: Run Combined Workflow
+      - name: Run All Notebooks Workflow
+        run: databricks bundle run all_notebooks_workflow -t dev
         env:
           DATABRICKS_AUTH_TYPE: oauth-m2m
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
