@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    prime_number_job:
+      name: prime-number-job
+
+      tasks:
+        - task_key: run_prime_notebook
+
+          notebook_task:
+            notebook_path: ../Prime_Number_Notebook.ipynb
